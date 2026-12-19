@@ -19,10 +19,12 @@ https://cdn.jsdelivr.net/gh/crapp-group/crapp-templates-cdn@v1/artisanal-botanic
 https://cdn.jsdelivr.net/gh/crapp-group/crapp-templates-cdn@v1/shared/favicon-default.webp
 ```
 
-- `<ref>` puede ser una rama (`main`), un tag (`v1`, `v1.0.0`) o un commit.
+- `<ref>` puede ser una rama (`main`), un tag (`v1`, `v1.2.0`, `latest`) o un commit.
 - Para producción usa **tags**: son inmutables y se cachean permanentemente.
 - Las ramas se cachean (~12 h), así que un cambio en `main` puede tardar en verse.
-- Flujo recomendado: subir imágenes a `main` → crear tag nuevo (`v1.1.0` y mover `v1`) → las plantillas apuntan a `@v1`.
+- Tags móviles: `v1` (última 1.x) y `latest` (última versión publicada). Los proyectos pueden apuntar a `@latest` y no tener que cambiar la URL en cada release.
+- Flujo recomendado: subir imágenes a `main` → crear tag nuevo (`v1.2.0`) → mover `v1` y `latest` → las plantillas apuntan a `@latest` (o `@v1`).
+- Tras mover un tag, jsDelivr puede seguir sirviendo la versión cacheada: purga en <https://purge.jsdelivr.com>.
 
 ## Estructura
 
@@ -69,7 +71,7 @@ manifest.json           # inventario de imágenes esperadas (slot -> ruta)
 1. Guarda los archivos en la carpeta de la plantilla con el nombre exacto del `manifest.json`.
 2. Verifica que no falten slots: `node scripts/validate-images.mjs` (valida contra jsDelivr).
 3. Commit y push a `main`.
-4. Crea un tag nuevo: `git tag v1.1.0 && git push origin v1.1.0` (y mueve `v1`: `git tag -f v1 && git push -f origin v1`).
+4. Crea un tag nuevo: `git tag v1.2.0 && git push origin v1.2.0` y mueve los tags móviles `v1` y `latest`: `git tag -f v1 && git tag -f latest && git push -f origin v1 latest`.
 
 ## Lista de imágenes
 
